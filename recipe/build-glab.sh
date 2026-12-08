@@ -29,6 +29,16 @@ pushd "src/${module}"
     && echo OK
 popd
 
+# clean up long paths
+pushd "${SRC_DIR}/license-files"
+    mkdir "github.com/d2lang/d2_"
+    pushd "github.com/d2lang"
+        cp d2/LICENSE.txt d2/THIRD_PARTY_NOTICES.txt d2_
+        rm -rf d2
+        mv d2_ d2
+    popd
+popd
+
 if [[ "${build_platform}" == "${target_platform}" ]]; then
     mkdir -p "${PREFIX}/share/bash-completion/completions"
     "${PREFIX}/bin/${PKG_NAME}" completion -s bash > "${PREFIX}/share/bash-completion/completions/${PKG_NAME}"
