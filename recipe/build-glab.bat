@@ -176,15 +176,13 @@ go-licenses save .\cmd\glab --save_path "%SRC_DIR%\license-files" ^
     || exit 3
 
 :: clean up long paths
-pushd "%SRC_DIR%\license-files"                                             || exit 4
-    pushd "github.com\d2lang"                                               || exit 5
-        md d2_                                                              || exit 6
-        copy "d2\LICENSE.txt"               "d2_\LICENSE.txt"               || exit 7
-        copy "d2\THIRD_PARTY_NOTICES.txt"   "d2_\THIRD_PARTY_NOTICES.txt"   || exit 8
-        rd d2                                                               || exit 9
-        move d2_ d2                                                         || exit 10
-    popd
-popd
+cd "%SRC_DIR%\license-files\github.com\d2lang"                      || exit 4
+move d2 d2_                                                         || exit 5
+md d2                                                               || exit 6
+copy "d2_\LICENSE.txt"               "d2\LICENSE.txt"               || exit 7
+copy "d2_\THIRD_PARTY_NOTICES.txt"   "d2\THIRD_PARTY_NOTICES.txt"   || exit 8
+rd /s d2_\                                                          || exit 9
+cd "%SRC_DIR%"
 
 set "GLAB_CONFIG_DIR=%SRC_DIR%\glab-config"
 
