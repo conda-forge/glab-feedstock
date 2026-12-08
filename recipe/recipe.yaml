@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "1.135.0"
+  version: "1.136.0"
 
 package:
   name: glab
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://gitlab.com/gitlab-org/cli/-/archive/v${{ version }}/cli-v${{ version }}.tar.gz
-  sha256: ecfd255fea77df300a8d68493c63021ae2bfb5e40ef1751c6f697ada4e1c06c2
+  sha256: 83a5d21ca75948483fd0984b99282961866e61c611510f5cf1d73a340e25a9f4
   target_directory: src/gitlab.com/gitlab-org/cli
 
 build:
