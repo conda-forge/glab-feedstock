@@ -44,3 +44,13 @@ fi
 CLEAN_GO_PATH=$( go env GOPATH )
 export CLEAN_GO_PATH
 find "${CLEAN_GO_PATH}" -type d -exec chmod +w {} \;
+
+# clean up long paths
+pushd "${SRC_DIR}/license-files"
+    mkdir "github.com\d2lang\d2_"
+    pushd "github.com\d2lang"
+        cp d2/LICENSE.txt d2/THIRD_PARTY_NOTICES.txt d2_
+        rm -rf d2
+        mv d2_ d2
+    popd
+popd

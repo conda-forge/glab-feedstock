@@ -187,3 +187,13 @@ md "%PREFIX%\share\fish\vendor_completions.d"
 
 md "%PREFIX%\share\zsh\site-functions"
 "%PREFIX%\bin\%PKG_NAME%" completion -s zsh > "%PREFIX%\share\zsh\site-functions\_glab"
+
+:: clean up long paths
+pushd "%SRC_DIR%\license-files"
+    md "github.com\d2lang\d2_"
+    pushd "github.com\d2lang"
+        copy d2\LICENSE.txt d2\THIRD_PARTY_NOTICES.txt d2_
+        rd d2
+        move d2_ d2
+    popd
+popd
